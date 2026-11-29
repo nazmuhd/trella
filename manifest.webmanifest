@@ -1,0 +1,13 @@
+{
+  "name": "Trello — Personal",
+  "short_name": "Personal",
+  "description": "Offline personal kanban board",
+  "start_url": "./trello.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0C66E4",
+  "theme_color": "#0C66E4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

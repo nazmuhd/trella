@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trello — Personal</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#0C66E4" />
+<link rel="stylesheet" href="fonts.css" />
+<link rel="stylesheet" href="tailwind.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-t-blue board-bg transition-colors duration-300" id="boardRoot">
+
+<a href="#viewRoot" class="skip-link">Skip to board</a>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header sticky top-0 z-30 h-12 flex items-center justify-between gap-2 px-2 text-white">
+  <div class="flex items-center gap-1.5 min-w-0">
+    <button id="hamburgerBtn" class="icon-btn" data-i18n-title="menu" title="Menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false">
+      <svg class="icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <button id="favBtn" class="icon-btn" data-i18n-title="favourite" title="Favourite board" aria-label="Favourite board" aria-pressed="false">
+      <svg class="icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>
+    </button>
+    <input id="boardTitle" value="My Board" class="font-bold text-lg bg-transparent hover:bg-white/20 focus:bg-white focus:text-t-ink focus:outline-hidden rounded px-2 py-1 w-36 sm:w-56 transition" aria-label="Board title" />
+    <button id="boardSwitcherBtn" class="icon-btn" data-i18n-title="boards" title="Switch board" aria-label="Switch board" aria-haspopup="listbox" aria-expanded="false">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <span id="saveStatus" class="save-pill" data-i18n="saved" title="Changes save automatically">Saved</span>
+  </div>
+  <div class="flex items-center gap-1.5">
+    <div class="relative">
+      <input id="searchInput" type="text" placeholder="Search…" autocomplete="off"
+        class="search-field bg-white/20 hover:bg-white/30 focus:bg-white text-white placeholder-white/70 focus:text-t-ink text-sm pl-3 pr-7 py-1.5 rounded w-24 sm:w-44 focus:outline-hidden transition"
+        aria-label="Search all boards" />
+      <button id="searchClear" class="hidden absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded text-t-muted hover:bg-black/10" aria-label="Clear search">
+        <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <button id="activityBtn" class="icon-btn" data-i18n-title="activity" title="Activity & notifications" aria-label="Activity and notifications" aria-haspopup="dialog">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V10a6 6 0 10-12 0v4.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/></svg>
+      <span id="activityDot" class="notif-dot hidden"></span>
+    </button>
+    <button id="themeBtn" class="icon-btn" data-i18n-title="theme" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+    </button>
+    <button id="statsBtn" class="icon-btn" data-i18n-title="stats" title="Statistics" aria-label="Statistics" aria-haspopup="dialog">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+    </button>
+    <button id="settingsBtn" class="icon-btn" data-i18n-title="settings" title="Settings" aria-label="Settings" aria-haspopup="dialog">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ TOOLBAR ============ -->
+<div class="app-toolbar sticky top-12 z-20 flex items-center gap-2 px-2 py-1.5 text-white overflow-x-auto no-scrollbar">
+  <div id="viewTabs" class="flex items-center gap-1" role="tablist" aria-label="Views">
+    <button class="view-tab" data-view="board" role="tab">Board</button>
+    <button class="view-tab" data-view="agenda" role="tab">Upcoming</button>
+    <button class="view-tab" data-view="calendar" role="tab">Calendar</button>
+    <button class="view-tab" data-view="timeline" role="tab">Timeline</button>
+    <button class="view-tab" data-view="table" role="tab">Table</button>
+    <button class="view-tab" data-view="dashboard" role="tab">Dashboard</button>
+  </div>
+  <div class="ml-auto flex items-center gap-1.5 shrink-0">
+    <button id="filterBtn" class="toolbar-btn" aria-haspopup="dialog">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+      Filter
+      <span id="filterCount" class="hidden text-[10px] font-bold bg-white text-t-blue rounded-full px-1.5 py-0.5 leading-none">0</span>
+    </button>
+    <button id="archiveBtn" class="toolbar-btn" aria-haspopup="dialog">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+      Archive
+    </button>
+  </div>
+</div>
+
+<!-- ============ VIEWS ============ -->
+<main id="viewRoot" class="p-2 sm:p-3" tabindex="-1"></main>
+
+<!-- ============ BULK BAR ============ -->
+<div id="bulkBar" class="bulk-bar hidden">
+  <span id="bulkCount" class="text-sm font-semibold whitespace-nowrap">0 selected</span>
+  <div class="flex items-center gap-1.5 flex-wrap">
+    <button id="bulkMove" class="bulk-btn">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4M16 17H4m0 0l4 4m-4-4l4-4"/></svg>
+      Move to…
+    </button>
+    <button id="bulkLabel" class="bulk-btn">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>
+      Label…
+    </button>
+    <button id="bulkColor" class="bulk-btn">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3s6 6.5 6 10.5a6 6 0 11-12 0C6 9.5 12 3 12 3z"/></svg>
+      Color…
+    </button>
+    <button id="bulkDue" class="bulk-btn">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <span id="bulkDueLabel">Due date</span>
+    </button>
+    <button id="bulkArchive" class="bulk-btn">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+      Archive
+    </button>
+    <button id="bulkDelete" class="bulk-btn danger">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      Delete
+    </button>
+    <button id="bulkClear" class="bulk-btn" aria-label="Clear selection">
+      <svg class="icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      Clear
+    </button>
+  </div>
+</div>
+
+<!-- ============ MAIN MENU ============ -->
+<div id="mainMenu" class="panel hidden w-56 animate-slide-up" role="menu" aria-label="Board menu"></div>
+
+<!-- ============ BOARD SWITCHER ============ -->
+<div id="boardMenu" class="panel hidden w-72 animate-slide-up max-h-[80vh] overflow-y-auto" role="listbox" aria-label="Boards"></div>
+
+<!-- ============ SEARCH RESULTS ============ -->
+<div id="searchPanel" class="panel hidden w-[26rem] max-w-[92vw] animate-slide-up" role="dialog" aria-label="Search results">
+  <div id="searchMeta" class="text-xs text-t-muted mb-2"></div>
+  <div id="searchResults" class="space-y-1 max-h-[60vh] overflow-y-auto"></div>
+  <div class="flex gap-1.5 mt-2 pt-2 border-t border-t-border">
+    <input id="saveSearchName" class="field flex-1" placeholder="Save this search…" />
+    <button id="saveSearchBtn" class="btn-primary text-sm px-3">Save</button>
+  </div>
+</div>
+
+<!-- ============ DRAWERS ============ -->
+<div id="filterPanel" class="drawer" role="dialog" aria-label="Filter cards" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Filter</span>
+    <button id="filterReset" class="drawer-link">Clear all</button>
+    <button id="filterClose" class="panel-x" title="Close" aria-label="Close filters">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body space-y-3">
+    <div>
+      <label class="field-label">Keyword</label>
+      <input id="filterKeyword" class="field mt-1" placeholder="Title, description, comment" />
+    </div>
+    <div>
+      <label class="field-label">Labels</label>
+      <div id="filterLabels" class="flex flex-wrap gap-1 mt-1"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div>
+        <label class="field-label">Due</label>
+        <select id="filterDue" class="field mt-1">
+          <option value="">Any</option>
+          <option value="overdue">Overdue</option>
+          <option value="today">Due today</option>
+          <option value="week">Due this week</option>
+          <option value="none">No due date</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label">Checklist</label>
+        <select id="filterChecklist" class="field mt-1">
+          <option value="">Any</option>
+          <option value="incomplete">Has incomplete</option>
+          <option value="complete">All complete</option>
+          <option value="none">No checklist</option>
+        </select>
+      </div>
+    </div>
+    <label class="flex items-center gap-2 text-sm text-t-ink cursor-pointer">
+      <input id="filterHasAtt" type="checkbox" class="rounded text-t-blue focus:ring-t-blue" />
+      Has attachments
+    </label>
+    <div class="pt-2 border-t border-t-border">
+      <label class="field-label">Saved filters &amp; searches</label>
+      <div id="savedFilters" class="space-y-1 mt-1 mb-2"></div>
+      <div class="flex gap-1.5">
+        <input id="savedFilterName" class="field flex-1" placeholder="Name this filter" />
+        <button id="saveFilterBtn" class="btn-primary text-sm px-3">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="archivePanel" class="drawer" role="dialog" aria-label="Archive" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Archive</span>
+    <div class="seg" role="tablist">
+      <button class="seg-btn is-active" data-arch="cards">Cards</button>
+      <button class="seg-btn" data-arch="lists">Lists</button>
+    </div>
+    <button id="closeArchive" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div id="archiveList" class="space-y-2"></div>
+  </div>
+</div>
+
+<div id="templatesPanel" class="drawer" role="dialog" aria-label="Templates" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Templates</span>
+    <div class="seg" role="tablist">
+      <button class="seg-btn is-active" data-tpl="cards">Cards</button>
+      <button class="seg-btn" data-tpl="boards">Boards</button>
+    </div>
+    <button id="closeTemplates" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div id="templatesList" class="space-y-2"></div>
+  </div>
+</div>
+
+<div id="rulesPanel" class="drawer" role="dialog" aria-label="Automation" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Automation</span>
+    <button id="closeRules" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body space-y-2">
+    <div id="rulesList" class="space-y-1.5 mb-3"></div>
+    <div class="pt-3 border-t border-t-border space-y-2">
+      <label class="field-label">When</label>
+      <select id="ruleOn" class="field">
+        <option value="create">a card is created</option>
+        <option value="move">a card moves into a list</option>
+        <option value="schedule">on a schedule (checked when the app opens)</option>
+      </select>
+      <select id="ruleList" class="field" aria-label="List"></select>
+      <div id="ruleSchedule" class="grid grid-cols-2 gap-2">
+        <select id="ruleEvery" class="field" aria-label="Schedule">
+          <option value="daily">every day</option>
+          <option value="weekly">every Monday</option>
+          <option value="monthly">on the 1st</option>
+        </select>
+        <input id="ruleOlder" type="number" min="0" max="365" value="30" class="field" title="Only cards in the list longer than N days" aria-label="Older than days" placeholder="older than days" />
+      </div>
+      <label class="field-label">Then</label>
+      <select id="ruleAction" class="field">
+        <option value="label">add a label</option>
+        <option value="due">set due date in N days</option>
+        <option value="archive">archive the card</option>
+        <option value="move">move it to another list</option>
+      </select>
+      <div class="grid grid-cols-2 gap-2">
+        <select id="ruleValue" class="field" aria-label="Value"></select>
+        <input id="ruleDays" type="number" min="0" max="365" value="7" class="field hidden" placeholder="Days" aria-label="Days" />
+      </div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button id="addRuleBtn" class="btn-primary w-full text-sm py-2">Add rule</button>
+  </div>
+</div>
+
+<div id="snapshotsPanel" class="drawer" role="dialog" aria-label="Version history" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Version history</span>
+    <button id="closeSnapshots" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <button id="snapshotNowBtn" class="btn-secondary w-full text-sm py-1.5 mb-2">Snapshot now</button>
+    <div id="snapshotsList" class="space-y-1.5"></div>
+  </div>
+</div>
+
+<div id="statsPanel" class="drawer" role="dialog" aria-label="Board statistics" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Board statistics</span>
+    <button data-close-stats class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div id="statsContent" class="space-y-4"></div>
+  </div>
+</div>
+
+<div id="activityPanel" class="drawer" role="dialog" aria-label="Activity" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Activity</span>
+    <button id="closeActivity" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body space-y-3">
+    <div>
+      <h4 class="panel-heading mb-1">Due &amp; overdue</h4>
+      <div id="activityDue" class="space-y-1"></div>
+    </div>
+    <div class="pt-2 border-t border-t-border">
+      <h4 class="panel-heading mb-1">Recent activity</h4>
+      <div id="activityList" class="space-y-1"></div>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="drawer" role="dialog" aria-label="Settings" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Settings</span>
+    <button id="closeSettings" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body space-y-4">
+    <div>
+      <label class="field-label" for="langSelect">Language</label>
+      <select id="langSelect" class="field mt-1">
+        <option value="en">English</option>
+        <option value="ms">Bahasa Melayu</option>
+      </select>
+    </div>
+    <label class="flex items-center gap-2 text-sm text-t-ink cursor-pointer">
+      <input id="setAging" type="checkbox" class="rounded text-t-blue focus:ring-t-blue" />
+      Fade cards older than 14 days
+    </label>
+    <label class="flex items-center gap-2 text-sm text-t-ink cursor-pointer">
+      <input id="setReminders" type="checkbox" class="rounded text-t-blue focus:ring-t-blue" />
+      Due-date reminders while the app is open
+    </label>
+    <div class="pt-3 border-t border-t-border">
+      <h4 class="panel-heading mb-1">Storage</h4>
+      <div class="quota-track"><div id="quotaFill" class="quota-fill"></div></div>
+      <p id="quotaText" class="text-xs text-t-muted mt-1"></p>
+      <div class="flex gap-1.5 mt-2">
+        <button id="pruneBtn" class="btn-secondary text-sm px-3 py-1.5 flex-1">Prune old snapshots</button>
+        <button id="recountBtn" class="btn-secondary text-sm px-3 py-1.5">Recount</button>
+      </div>
+    </div>
+    <div class="pt-3 border-t border-t-border text-xs text-t-muted">
+      <p>Data lives in this browser (localStorage + IndexedDB). Use Folder sync from the menu for a second copy.</p>
+    </div>
+  </div>
+</div>
+
+<div id="movePanel" class="drawer" role="dialog" aria-label="Move cards" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">Move / copy</span>
+    <button id="closeMove" class="panel-x" aria-label="Close">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body space-y-3">
+    <div>
+      <label class="field-label" for="moveBoard">Board</label>
+      <select id="moveBoard" class="field mt-1"></select>
+    </div>
+    <div>
+      <label class="field-label" for="moveList">List</label>
+      <select id="moveList" class="field mt-1"></select>
+    </div>
+    <div class="space-y-1.5">
+      <label class="flex items-center gap-2 text-sm text-t-ink"><input id="moveKeepLabels" type="checkbox" class="rounded text-t-blue" checked /> Labels</label>
+      <label class="flex items-center gap-2 text-sm text-t-ink"><input id="moveKeepChecklists" type="checkbox" class="rounded text-t-blue" checked /> Checklists</label>
+      <label class="flex items-center gap-2 text-sm text-t-ink"><input id="moveKeepComments" type="checkbox" class="rounded text-t-blue" checked /> Comments</label>
+      <label class="flex items-center gap-2 text-sm text-t-ink"><input id="moveKeepAttachments" type="checkbox" class="rounded text-t-blue" checked /> Attachments</label>
+    </div>
+    <div class="flex gap-2 pt-2 border-t border-t-border">
+      <button id="doMove" class="btn-primary flex-1 text-sm py-2">Move</button>
+      <button id="doCopy" class="btn-secondary flex-1 text-sm py-2">Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHORTCUTS ============ -->
+<div id="shortcutsPanel" class="hidden fixed inset-0 z-40">
+  <div class="absolute inset-0 bg-black/50 modal-backdrop" data-close-shortcuts></div>
+  <div class="absolute inset-0 grid place-items-center p-4 pointer-events-none">
+    <div class="center-pop bg-white rounded-xl shadow-modal p-6 w-[520px] max-w-full max-h-[85vh] overflow-y-auto pointer-events-auto" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-xl text-t-ink">Keyboard shortcuts</h3>
+        <button data-close-shortcuts class="panel-x" aria-label="Close">
+          <svg class="icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-2 text-sm text-t-ink">
+        <div class="flex justify-between"><span>New card (first list)</span><kbd class="kbd">N</kbd></div>
+        <div class="flex justify-between"><span>Search everything</span><kbd class="kbd">/</kbd></div>
+        <div class="flex justify-between"><span>Filter panel</span><kbd class="kbd">F</kbd></div>
+        <div class="flex justify-between"><span>Toggle dark mode</span><kbd class="kbd">D</kbd></div>
+        <div class="flex justify-between"><span>Switch view</span><kbd class="kbd">1–6</kbd></div>
+        <div class="flex justify-between"><span>Move between cards</span><kbd class="kbd">← → ↑ ↓</kbd></div>
+        <div class="flex justify-between"><span>Open card</span><kbd class="kbd">Enter</kbd></div>
+        <div class="flex justify-between"><span>Select card</span><kbd class="kbd">X or Ctrl+Click</kbd></div>
+        <div class="flex justify-between"><span>Undo / redo</span><kbd class="kbd">Ctrl+Z / Ctrl+Shift+Z</kbd></div>
+        <div class="flex justify-between"><span>Close top layer</span><kbd class="kbd">Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CARD MODAL ============ -->
+<div id="cardModal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/60 modal-backdrop" data-close-modal></div>
+  <div class="card-modal-panel absolute bg-t-surface rounded-xl shadow-modal overflow-hidden flex flex-col modal-content" role="dialog" aria-modal="true" aria-labelledby="cardTitleInput">
+    <div class="flex items-center justify-between p-4 border-b border-t-border bg-white gap-2">
+      <svg class="icon w-5 h-5 text-t-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <input id="cardTitleInput" class="font-semibold text-t-ink text-lg bg-transparent focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-t-blue rounded px-2 py-1 flex-1 transition" aria-label="Card title" />
+      <button data-close-modal class="panel-x" aria-label="Close">
+        <svg class="icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6 grid md:grid-cols-3 gap-6">
+      <div class="md:col-span-2 space-y-6">
+        <div>
+          <div class="flex items-center justify-between">
+            <label class="field-label" for="cardDescInput">Description</label>
+            <button id="descPreviewBtn" class="text-xs text-t-blue hover:underline">Preview</button>
+          </div>
+          <textarea id="cardDescInput" rows="4" placeholder="Markdown supported: **bold**, _italic_, `code`, [link](https://…)" class="w-full mt-1 p-3 text-sm rounded-lg bg-t-list hover:bg-gray-200 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-t-blue text-t-ink resize-y transition"></textarea>
+          <div id="cardDescPreview" class="markdown mt-1 hidden"></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="field-label">Checklists</label>
+            <button id="addChecklistBtn" class="text-xs text-t-blue hover:underline">+ Add checklist</button>
+          </div>
+          <div id="checklistContainer" class="mt-1 space-y-3"></div>
+        </div>
+        <div>
+          <label class="field-label">Comments</label>
+          <div id="commentsContainer" class="mt-1 space-y-2 max-h-64 overflow-y-auto"></div>
+          <div class="flex gap-2 mt-2">
+            <input id="newComment" placeholder="Write a comment…" class="field flex-1" />
+            <button id="addCommentBtn" class="btn-primary px-3">Send</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Attachments</label>
+          <div id="dropZone" class="dropzone mt-1" tabindex="0" role="button" aria-label="Add attachments">
+            <svg class="icon w-6 h-6 text-t-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01.9-7.9 5 5 0 019.6 1.4A3.5 3.5 0 0117 16H7z"/></svg>
+            <div class="text-sm text-t-ink font-medium">Drop files or paste an image</div>
+            <div class="text-xs text-t-muted">or
+              <button id="pickFileBtn" class="text-t-blue hover:underline font-medium">browse</button>
+              · up to 25 MB each
+            </div>
+            <input id="fileInput" type="file" class="hidden" multiple />
+          </div>
+          <div id="attachmentsContainer" class="mt-2 space-y-1.5"></div>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="field-label">Card colour</label>
+          <div id="colorPicker" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+        <div>
+          <label class="field-label">Stickers</label>
+          <div id="stickerPicker" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+        <div>
+          <label class="field-label">Labels</label>
+          <div id="labelPicker" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+        <div>
+          <label class="field-label">Due date</label>
+          <div class="mt-1 flex items-center gap-1.5">
+            <button id="dueBtn" type="button" class="flex-1 min-w-0 flex items-center justify-center gap-2 text-sm p-2 rounded-lg border border-t-border hover:bg-black/5 focus-ring transition">
+              <svg class="icon w-4 h-4 text-t-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span id="dueLabel" class="truncate text-t-muted">Set a due date</span>
+            </button>
+            <button id="dueClear" type="button" class="hidden p-2 rounded-lg text-t-muted hover:text-red-500 hover:bg-black/5 transition" title="Clear due date" aria-label="Clear due date">
+              <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="mt-1.5 flex items-center gap-1.5">
+            <input id="dueTime" type="time" class="field flex-1" aria-label="Due time" />
+            <select id="repeatSelect" class="field flex-1" aria-label="Repeat">
+              <option value="none">No repeat</option>
+              <option value="daily">Every day</option>
+              <option value="weekly">Every week</option>
+              <option value="monthly">Every month</option>
+            </select>
+          </div>
+          <div id="dueHint" class="text-[11px] text-t-muted mt-1"></div>
+        </div>
+        <div>
+          <label class="field-label">Cover</label>
+          <div id="coverPicker" class="flex flex-wrap gap-2 mt-2"></div>
+          <div class="flex gap-2 mt-2">
+            <button id="coverUploadBtn" class="btn-secondary text-xs px-2 py-1 flex-1">Upload image</button>
+            <button id="coverRemoveBtn" class="btn-secondary text-xs px-2 py-1">Remove</button>
+            <input id="coverFileInput" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Custom fields</label>
+          <div id="customFieldsContainer" class="mt-1 space-y-2"></div>
+          <div id="cfComposer" class="hidden mt-1 flex gap-1.5">
+            <input id="newFieldName" placeholder="Field name" class="field flex-1" />
+            <button id="saveFieldBtn" class="btn-primary text-sm px-3">Add</button>
+            <button id="cancelFieldBtn" class="p-1.5 text-t-muted hover:bg-black/10 rounded" aria-label="Cancel">
+              <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <button id="addCustomFieldBtn" class="text-xs text-t-blue hover:underline mt-1">+ Add field</button>
+        </div>
+        <div class="pt-1 space-y-1.5">
+          <button id="moveCardBtn" class="side-btn"><svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4M16 17H4m0 0l4 4m-4-4l4-4"/></svg>Move / copy</button>
+          <button id="templateCardBtn" class="side-btn"><svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 12h10M4 19h7"/></svg>Save as template</button>
+          <button id="archiveCardBtn" class="side-btn warn"><svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>Archive</button>
+          <button id="deleteCardBtn" class="side-btn danger"><svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DUE DATE PICKER ============ -->
+<div id="duePop" class="hidden fixed z-[60] bg-white rounded-xl shadow-modal p-3 w-64 animate-slide-up" role="dialog" aria-label="Pick a due date">
+  <div class="flex items-center justify-between mb-2">
+    <button id="duePrev" type="button" class="cal-nav" aria-label="Previous month">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div id="dueMonth" class="text-sm font-semibold text-t-ink"></div>
+    <button id="dueNext" type="button" class="cal-nav" aria-label="Next month">
+      <svg class="icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div id="dueGrid" class="grid grid-cols-7 gap-y-0.5 text-center"></div>
+  <div class="flex gap-1.5 mt-2.5 pt-2.5 border-t border-t-border">
+    <button id="dueToday" type="button" class="flex-1 text-xs py-1.5 rounded-md bg-t-list hover:bg-gray-200 text-t-ink transition">Today</button>
+    <button id="dueTomorrow" type="button" class="flex-1 text-xs py-1.5 rounded-md bg-t-list hover:bg-gray-200 text-t-ink transition">Tomorrow</button>
+    <button id="dueNone" type="button" class="flex-1 text-xs py-1.5 rounded-md bg-t-list hover:bg-gray-200 text-t-ink transition">Clear</button>
+  </div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div id="toastContainer" class="fixed bottom-4 right-4 z-[70] space-y-2" role="status" aria-live="polite"></div>
+
+<script src="vendor/sortable.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

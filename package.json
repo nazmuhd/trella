@@ -1,0 +1,41 @@
+{
+  "name": "trello-personal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first personal kanban — no backend, no CDN",
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "postinstall": "node scripts/vendor-sortable.mjs",
+    "vendor:sortable": "node scripts/vendor-sortable.mjs",
+    "build": "pnpm vendor:sortable && pnpm vendor:fonts && pnpm build:css",
+    "build:css": "tailwindcss -i tailwind.src.css -o tailwind.css --minify",
+    "watch:css": "tailwindcss -i tailwind.src.css -o tailwind.css --watch",
+    "serve": "node serve.mjs",
+    "vendor:fonts": "node scripts/vendor-fonts.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "sortablejs": "^1.15.7"
+  },
+  "license": "AGPL-3.0-or-later",
+  "author": "Naz M. <muhdnazelimohtat@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nazmuhd/trello-personal.git"
+  },
+  "homepage": "https://github.com/nazmuhd/trello-personal#readme",
+  "bugs": {
+    "url": "https://github.com/nazmuhd/trello-personal/issues"
+  },
+  "keywords": [
+    "kanban",
+    "trello",
+    "offline-first",
+    "local-first",
+    "pwa",
+    "no-backend"
+  ]
+}
