@@ -1,5 +1,5 @@
 {
-  "name": "trello-personal",
+  "name": "trella",
   "version": "1.0.0",
   "private": true,
   "description": "Offline-first personal kanban — no backend, no CDN",
@@ -24,15 +24,15 @@
   "author": "Naz M. <muhdnazelimohtat@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nazmuhd/trello-personal.git"
+    "url": "https://github.com/nazmuhd/trella.git"
   },
-  "homepage": "https://github.com/nazmuhd/trello-personal#readme",
+  "homepage": "https://github.com/nazmuhd/trella#readme",
   "bugs": {
-    "url": "https://github.com/nazmuhd/trello-personal/issues"
+    "url": "https://github.com/nazmuhd/trella/issues"
   },
   "keywords": [
     "kanban",
-    "trello",
+    "trella",
     "offline-first",
     "local-first",
     "pwa",

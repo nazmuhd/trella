@@ -3772,7 +3772,7 @@ async function exportJSON() {
       }
     }
   }
-  download(`trello-${today()}.json`, JSON.stringify(clone, null, 2), 'application/json');
+  download(`trella-${today()}.json`, JSON.stringify(clone, null, 2), 'application/json');
   toast('Exported JSON', 'success');
 }
 
@@ -3904,7 +3904,7 @@ function exportMarkdown() {
       md += '\n';
     });
   });
-  download(`trello-${today()}.md`, md, 'text/markdown');
+  download(`trella-${today()}.md`, md, 'text/markdown');
   toast('Exported Markdown', 'success');
 }
 function exportCSV() {
@@ -3918,7 +3918,7 @@ function exportCSV() {
     ]);
   })));
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-  download(`trello-${today()}.csv`, '\uFEFF' + csv, 'text/csv');
+  download(`trella-${today()}.csv`, '\uFEFF' + csv, 'text/csv');
   toast('Exported CSV', 'success');
 }
 

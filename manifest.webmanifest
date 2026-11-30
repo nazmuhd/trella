@@ -1,8 +1,8 @@
 {
-  "name": "Trello — Personal",
-  "short_name": "Personal",
+  "name": "Trella — Personal",
+  "short_name": "Trella",
   "description": "Offline personal kanban board",
-  "start_url": "./trello.html",
+  "start_url": "./trella.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0C66E4",

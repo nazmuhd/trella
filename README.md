@@ -1,13 +1,13 @@
-# Trello — Personal
+# Trella — Personal
 
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0--or--later-3DA639?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/nazmuhd/trello-personal?style=flat-square)](https://github.com/nazmuhd/trello-personal/releases)
+[![Release](https://img.shields.io/github/v/release/nazmuhd/trella?style=flat-square)](https://github.com/nazmuhd/trella/releases)
 [![Runtime requests](https://img.shields.io/badge/runtime%20requests-zero-success?style=flat-square)](#)
 [![pnpm](https://img.shields.io/badge/pnpm-12.16.1-F69220?style=flat-square)](https://pnpm.io)
 
 **Offline-first personal kanban — no backend, no CDN.**
 
-A single-user Trello-style board that runs entirely in the browser. Everything is local, so it makes **zero network requests** at runtime and works from a plain folder.
+A single-user kanban board that runs entirely in the browser. Everything is local, so it makes **zero network requests** at runtime and works from a plain folder.
 
 ![Board view](docs/screenshots/board.png)
 
@@ -23,12 +23,12 @@ A single-user Trello-style board that runs entirely in the browser. Everything i
 
 ## Run it
 
-**Just open it** — double-click `trello.html`. Everything works from `file://`, including attachments.
+**Just open it** — double-click `trella.html`. Everything works from `file://`, including attachments.
 
 **Or serve it** (recommended — enables the service worker / installable PWA):
 
 ```powershell
-pnpm serve        # http://127.0.0.1:3000/trello.html
+pnpm serve        # http://127.0.0.1:3000/trella.html
 ```
 
 Once served, Chrome/Edge offer "Install" in the address bar and the app keeps working offline. Rebuild styles after editing with `pnpm build`.
@@ -70,7 +70,7 @@ Old data (v3 / v1 formats) is migrated automatically on first load.
 
 ## Version
 
-Current release: **v1.0.0** — see [releases](https://github.com/nazmuhd/trello-personal/releases).
+Current release: **v1.0.0** — see [releases](https://github.com/nazmuhd/trella/releases).
 
 ## License
 

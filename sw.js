@@ -1,7 +1,7 @@
 /* Offline app shell. Only active when served over http(s) (file:// cannot register a SW). */
-const CACHE = 'trello-personal-v4';
+const CACHE = 'trella-v4';
 const ASSETS = [
-  './trello.html',
+  './trella.html',
   './app.js',
   './styles.css',
   './tailwind.css',
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./trello.html'));
+        .catch(() => caches.match('./trella.html'));
     })
   );
 });

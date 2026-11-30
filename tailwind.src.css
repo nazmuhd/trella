@@ -2,7 +2,7 @@
    Only these two files are scanned, so node_modules / vendor / the output file never leak in. */
 @import "tailwindcss" source(none);
 
-@source "./trello.html";
+@source "./trella.html";
 @source "./app.js";
 
 /* class-based dark mode, matching the .dark-mode class the app toggles on <body> */

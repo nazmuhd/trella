@@ -20,7 +20,7 @@ const TYPES = {
 
 createServer(async (req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
-  const rel = url === '/' ? 'trello.html' : url.replace(/^\/+/, '');
+  const rel = url === '/' ? 'trella.html' : url.replace(/^\/+/, '');
   const file = normalize(join(ROOT, rel));
   if (!file.startsWith(ROOT)) { res.writeHead(403).end('forbidden'); return; }
   try {
@@ -34,5 +34,5 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');
   }
 }).listen(PORT, '127.0.0.1', () => {
-  console.log(`Trello — Personal  →  http://127.0.0.1:${PORT}/trello.html`);
+  console.log(`Trella — Personal  →  http://127.0.0.1:${PORT}/trella.html`);
 });
