@@ -70,7 +70,7 @@ Old data (v3 / v1 formats) is migrated automatically on first load.
 
 ## Version
 
-Current release: **v1.0.0** — see [releases](https://github.com/nazmuhd/trella/releases).
+Current release: **v1.0.1** — see [releases](https://github.com/nazmuhd/trella/releases).
 
 ## License
 

@@ -1,6 +1,6 @@
 {
   "name": "trella",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Offline-first personal kanban — no backend, no CDN",
   "packageManager": "pnpm@12.16.1",
